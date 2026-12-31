@@ -1,0 +1,228 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\SL}{\mathrm{SL}(2,\R)}
+\newcommand{\RP}{\mathbb{RP}^1}
+\newcommand{\Ell}{\mathcal{E}}
+\newcommand{\Hyp}{\mathcal{H}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Leb}{Leb}
+
+\title[Traces when no product is elliptic]{Traces of matrix products in $\mathrm{SL}(2,\mathbb{R})$\\ when no product is elliptic}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{37D20, 37H15, 20H10}
+\keywords{uniformly hyperbolic cocycle, elliptic product, matrix semigroup, trace, rotation of the generators}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove that for Lebesgue almost every $N$-tuple of matrices in $\SL$, either some product of the matrices is elliptic, or the absolute value of the trace of a product tends to infinity with its number of factors. The same holds for almost every common rotation of the matrices of a fixed tuple. It follows that for $N\ge2$ almost every tuple generates a semigroup which is dense in $\SL$ or has only finitely many products, counted with their words, in each compact set.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $A=(A_1,\dots,A_N)\in\SL^N$ and a nonempty word $w=w_1\dots w_n$ in the letters $1,\dots,N$ let $A_w=A_{w_n}\cdots A_{w_1}$ and $|w|=n$. A matrix $M\in\SL$ is \emph{elliptic} if $|\tr M|<2$. Let $\Ell$ be the set of tuples for which some $A_w$ is elliptic, and let $\Hyp$ be the set of \emph{uniformly hyperbolic} tuples, those for which $\|A_w\|\ge c\lambda^{|w|}$ for all $w$, with constants $c>0$ and $\lambda>1$. The two sets are open and disjoint. They were studied by Yoccoz \cite{Yoc} and by Avila, Bochi and Yoccoz \cite{ABY}, and the complement of $\Hyp$ is the closure of $\Ell$, a result which Avila explained to Yoccoz \cite[Proposition~6]{Yoc}.
+
+Yoccoz asked whether, conversely, the complement of $\Ell$ is the closure of $\Hyp$ \cite[Question~4]{Yoc}, \cite[Question~4]{ABY}. For $N=2$ Avila, Bochi and Yoccoz proved that it is \cite[Theorem~3.3]{ABY}. For $N=4$ Jacques and Short found that it is not \cite[Section~16]{JS}, and Christodoulou showed that for every $N\ge3$ it is not even when the tuples with some $A_w$ equal to the identity are added to $\Ell$ \cite{Chr}. One may also ask whether $\Ell\cup\Hyp$ has full Haar measure in $\SL^N$. For $N=2$ it does: by \cite[Theorems~3.2 and~3.3]{ABY} a pair outside $\Ell\cup\Hyp$ lies on the boundary of a component of $\Hyp$, where some product has trace $\pm2$ or the two matrices have a common eigendirection. For $N\ge3$ we know of no result on this measure. A related question is asked by Bochi and Fayad \cite[Section~5.3]{BoFa}: whether the tuples outside the closure of $\Hyp$ for which some cocycle with these values has positive exponent for every base map have positive, or even full, measure in the complement of $\Hyp$.
+
+What is known about a single tuple outside $\Ell$ concerns how close its products come to the identity. Jacques and Short proved that a semigroup of M\"obius transformations of the disc is of one of four kinds \cite[Theorem~1.8]{JS}. It is elementary, or semidiscrete (the identity is not a limit of its elements), or it maps a closed arc of the circle into itself, or it is dense. Christodoulou used this classification to describe the tuples whose semigroups accumulate at the identity \cite[Theorem~5.4]{Chr}. A semidiscrete semigroup need not be discrete \cite[Section~3]{JS}. The following theorem says that for almost every tuple outside $\Ell$ the products do not accumulate anywhere. Let $R_\theta$ be the rotation of the plane by the angle $\theta$, and $R_\theta A=(R_\theta A_1,\dots,R_\theta A_N)$.
+
+\begin{theorem}\label{main}
+Let $A\in\SL^N$. For Lebesgue almost every $\theta\in\R$, either $R_\theta A\in\Ell$, or for every $B$ there are only finitely many words $w$ with $|\tr(R_\theta A)_w|\le B$. Consequently, for Haar almost every $A\in\SL^N$, either $A\in\Ell$ or $|\tr A_w|\to\infty$ as $|w|\to\infty$.
+\end{theorem}
+
+The proof starts from an estimate in Yoccoz's proof of Avila's result \cite[proof of Lemma~2]{Yoc}. A rotation by a non-real angle contracts a disc, so the logarithm of the spectral radius of $(R_\theta A)_w$ is at least $|w|\,|\im\theta|$. As a consequence, if the norm of $A_w$ is bounded then $(R_\theta A)_w$ is elliptic for some real $\theta$ with $|\theta|$ of order $1/|w|$. One elliptic parameter does not give a statement about measure. We show that the elliptic parameters fill a definite proportion of a window of that order.
+
+\begin{proposition}\label{share}
+For every $T\ge0$ there are constants $K,c>0$, depending only on $T$, with the following property. Let $A\in\SL^N$, with $N$ arbitrary, and let $w$ be a nonempty word such that the spectral radius of $A_w$ is at most $e^T$. Then there is $r\in(0,(T+1)/|w|]$ with
+\[
+ \Leb\{\theta\in(-Kr,Kr):\ |\tr(R_\theta A)_w|<2\}\ge cr .
+\]
+\end{proposition}
+
+The window is chosen so that the spectral radius at the imaginary angle $ir$ is $e^{T+1}$. After rescaling by $r$ the traces form a normal family of entire functions, whose limits are not constant and take values in $[-2,2]$ only on the real axis. Theorem~\ref{main} then follows from the Lebesgue density theorem.
+
+A dense semigroup contains elliptic matrices. In the other direction, B\'ar\'any, Beardon and Carne proved that two non-commuting elements, one of them elliptic of infinite order, generate a dense semigroup \cite[Theorem~3]{BBC}. With Theorem~\ref{main} this gives the following.
+
+\begin{corollary}\label{dense}
+Let $N\ge2$. For Haar almost every $A\in\SL^N$, either the semigroup generated by $A_1,\dots,A_N$ is dense in $\SL$, or $|\tr A_w|\to\infty$ as $|w|\to\infty$. In the second case $\|A_w\|\to\infty$, so each compact subset of $\SL$ contains $A_w$ for only finitely many words $w$.
+\end{corollary}
+
+Theorem~\ref{main} also controls orbits of vectors. For an infinite word $x=x_1x_2\dots$ let $A^n(x)=A_{x_n}\cdots A_{x_1}$.
+
+\begin{proposition}\label{shell}
+Let $A\in\SL^N$, and suppose that there are an infinite word $x$, a vector $v\in\R^2$ and constants $0<c\le C$ with $c\le\|A^n(x)v\|\le C$ for all $n\ge0$. Then there are $B$ and words $w$ of arbitrarily large length with $|\tr A_w|\le B$.
+\end{proposition}
+
+Hence for almost every $A\notin\Ell$ no orbit $(A^n(x)v)_{n\ge0}$ stays between two positive bounds. The proof of Proposition~\ref{shell} uses the quantitative recurrence theorem of Boshernitzan \cite{Bos}.
+
+For the rotation families $\theta\mapsto R_\theta A$, Gorodetski and Kleptsyn \cite{GK} study the products along a random word for all values of the parameter at once. The statements above concern all words at a typical parameter.
+
+\section{The lemma of Yoccoz}
+
+For $\theta\in\C$ put $f_w(\theta)=\tr(R_\theta A)_w$, an entire function of $\theta$ which is real on the real line and satisfies $f_w(\overline{\theta})=\overline{f_w(\theta)}$. For $t\in\C$ let $g(t)=\log|z|$, where $z+1/z=t$ and $|z|\ge1$. The function $g$ is continuous and nonnegative on $\C$, it vanishes exactly on $[-2,2]$, and it is harmonic off this segment; hence it is subharmonic. It follows that $u_w=g\circ f_w$, the logarithm of the spectral radius of $(R_\theta A)_w$, is subharmonic on $\C$.
+
+\begin{lemma}[{\cite[proof of Lemma~2]{Yoc}}]\label{yoc}
+For all $\theta\in\C$ one has $u_w(\theta)\ge|w|\,|\im\theta|$. In particular $f_w(\theta)\in[-2,2]$ only if $\theta$ is real.
+\end{lemma}
+
+\begin{proof}
+By conjugation symmetry let $\theta=a+iy$ with $y>0$. Let matrices act on the Riemann sphere by M\"obius transformations, and let $D$ be the lower half plane, with its hyperbolic metric. Real matrices of determinant one are isometries of $D$. In the coordinate $\zeta=(z+i)/(z-i)$, which maps $D$ onto the unit disc, $R_{iy}$ is the map $\zeta\mapsto e^{-2y}\zeta$. It therefore contracts the metric of $D$ by a factor at most $e^{-2y}$. Since $R_\theta=R_aR_{iy}$, each $R_\theta A_j$ does the same, and $(R_\theta A)_w$ contracts by at most $e^{-2y|w|}$ and maps $D$ into a compact subset of $D$. Its derivative at its fixed point in $D$ thus has modulus at most $e^{-2y|w|}$. That modulus is $\mu^{-2}$, where $\mu$ is the modulus of the eigenvalue belonging to the fixed point. So $\mu\ge e^{y|w|}$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{share} and of Theorem~\ref{main}}
+
+\begin{proof}[Proof of Proposition~\ref{share}]
+Suppose that the statement fails for some $T$. Then for every integer $j\ge1$ there are a tuple $A^{(j)}$ and a word $w_j$ with $u_j(0)\le T$, where $u_j=u_{w_j}$ is formed with $A^{(j)}$, such that the set in the proposition has measure less than $r/j$ for $K=j$ and every $r\in(0,(T+1)/|w_j|]$. By Lemma~\ref{yoc}, $u_j(i(T+1)/|w_j|)\ge T+1$. Hence there is $r_j\in(0,(T+1)/|w_j|]$ with $u_j(ir_j)=T+1$. Let $F_j(z)=f_j(r_jz)$, with $f_j=f_{w_j}$, and $v_j=g\circ F_j$. Then $v_j$ is nonnegative and subharmonic on $\C$, $v_j(\overline{z})=v_j(z)$, $v_j$ is positive and harmonic in the upper half plane by Lemma~\ref{yoc}, $v_j(0)\le T$ and $v_j(i)=T+1$.
+
+A positive harmonic function in the upper half plane which is continuous up to the real line is the sum of $a\im z$, with $a\ge0$, and the Poisson integral of its boundary values:
+\[
+ v_j(x+iy)=a_jy+\frac1\pi\int_{\R}\frac{y\,v_j(t)}{(x-t)^2+y^2}\dd t .
+\]
+At $z=i$ this gives $a_j+\pi^{-1}\int_\R v_j(t)(1+t^2)^{-1}\dd t=T+1$. For every $R>0$ the integral of $y/((x-t)^2+y^2)$ over the half disc $\{|x+iy|<R,\ y>0\}$ is at most $C_R/(1+t^2)$. Hence the integrals of $v_j$ over the disc $\{|z|<R\}$ are bounded uniformly in $j$. A subharmonic function is at most its mean over a disc centred at the point, so the $v_j$ are uniformly bounded on compact subsets of $\C$. Since $|F_j|\le 2e^{v_j}$, the entire functions $F_j$ form a normal family.
+
+Pass to a subsequence along which $F_j\to F$ locally uniformly. Then $g(F(0))\le T$ and $g(F(i))=T+1$, so $F$ is not constant. Suppose that $F(z_0)\in(-2,2)$ for some $z_0\notin\R$. By Hurwitz's theorem, for large $j$ the function $F_j$ takes the value $F(z_0)$ at a point near $z_0$, which contradicts Lemma~\ref{yoc}. By Picard's theorem a non-constant entire function omits at most one value, so $F$ takes values in $(-2,2)$, necessarily on the real line. Hence there is a compact interval $I\subset\R$ of positive length on which $|F|<2$. For large $j$ we have $|F_j|<2$ on $I$ and $I\subset(-j,j)$, so that $|f_j(\theta)|<2$ for all $\theta\in r_jI\subset(-jr_j,jr_j)$. The set of such $\theta$ has measure at least $r_j\Leb(I)$, which is larger than $r_j/j$ for large $j$. This is a contradiction.
+\end{proof}
+
+\medskip\noindent\textit{An example.} The following case shows the normal family and its limit, and that $r$ can be much smaller than $1/|w|$. Let $N=1$, let $A_1$ be the matrix with rows $(1,1)$ and $(0,1)$, and let $w$ consist of $n$ letters. Define $\alpha$ by $2\cos\alpha=\tr R_\theta A_1=2\cos\theta+\sin\theta$. Then $f_w(\theta)=2\cos n\alpha$. For $-2\arctan2<\theta<0$ the number $\alpha$ is real, so that $(R_\theta A)_w$ is elliptic except when $n\alpha\in\pi\mathbb{Z}$. At $\theta=ir$ with $r$ small one has $\alpha^2=-ir+O(r^2)$, hence $u_w(ir)=n\sqrt{r/2}\,(1+O(r))$. So the equation $u_w(ir)=T+1$ determines $r=(2+o(1))(T+1)^2/n^2$, and with this $r$
+\[
+ f_w(rz)\to F(z)=2\cos\bigl((T+1)\sqrt{-2z}\,\bigr)\qquad(n\to\infty),
+\]
+locally uniformly. The entire function $F$ takes values in $[-2,2]$ exactly on the half line $z\le0$ (Figure~\ref{fig}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=0.36cm]
+\draw[->] (-20.3,0) -- (1.8,0) node[right] {$x$};
+\draw[->] (0,-3.2) -- (0,8.4);
+\draw[dashed] (-20,2) -- (1.2,2) node[right] {$2$};
+\draw[dashed] (-20,-2) -- (1.2,-2) node[right] {$-2$};
+\draw[thick,domain=-20:-4,samples=120,smooth,variable=\t] plot (\t,{2*cos(deg(2*sqrt(-2*\t)))});
+\draw[thick,domain=0:4,samples=120,smooth,variable=\s] plot ({-\s*\s/4},{2*cos(deg(sqrt(2)*\s))});
+\draw[thick,domain=0:2.1,samples=60,smooth,variable=\s] plot ({\s*\s/8},{2*cosh(\s)});
+\foreach \a in {-15,-10,-5} \draw (\a,0.2) -- (\a,-0.2) node[below] {\scriptsize $\a$};
+\end{tikzpicture}
+\caption{The function $F(x)$ of the example for $T=1$, equal to $2\cos(2\sqrt{-2x})$ for $x\le0$ and to $2\cosh(2\sqrt{2x})$ for $x>0$. It stays between the dashed lines exactly on the negative half axis.}\label{fig}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $Z$ be the set of $\theta\in\R$ for which $R_\theta A\notin\Ell$ and there are $B\ge2$ and infinitely many words $w$ with $|f_w(\theta)|\le B$. It is a Borel set. Let $\theta_0\in Z$, with words $w_j$, $|w_j|\to\infty$, and put $T=\log B$. The spectral radius of $(R_{\theta_0}A)_{w_j}$ is at most $e^T$. Proposition~\ref{share}, applied to the tuple $R_{\theta_0}A$, gives $r_j\le(T+1)/|w_j|$ such that the set of $\theta\in(\theta_0-Kr_j,\theta_0+Kr_j)$ with $R_\theta A\in\Ell$ has measure at least $cr_j$. This set does not meet $Z$. Hence
+\[
+ \Leb\bigl(Z\cap(\theta_0-Kr_j,\theta_0+Kr_j)\bigr)\le\Bigl(1-\frac{c}{2K}\Bigr)2Kr_j ,
+\]
+and $\theta_0$ is not a density point of $Z$. So no point of $Z$ is a density point, and $\Leb(Z)=0$ by the Lebesgue density theorem.
+
+For the last assertion, let $Y$ be the Borel set of tuples outside $\Ell$ for which $|\tr A_w|$ does not tend to infinity. Haar measure on $\SL^N$ is invariant under $A\mapsto R_\theta A$, and for every $A$ the set of $\theta$ with $R_\theta A\in Y$ is null. By Fubini's theorem $Y$ is a null set.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{dense}]
+By Theorem~\ref{main} it suffices to show that for almost every $A\in\Ell$ the semigroup is dense. For a fixed word $w$ and a fixed rational $q$ with $|2\cos\pi q|<2$, the equation $\tr A_w=2\cos\pi q$ defines a proper analytic subset of $\SL^N$, since $\tr A_w>2$ when all $A_i$ equal $\mathrm{diag}(2,1/2)$. Hence for almost every $A\in\Ell$ there is a word $u$ such that $A_u$ is elliptic of infinite order. If $A_u$ commutes with $A_1$ and with $A_2$, then $A_1$ and $A_2$ lie in the centralizer of $A_u$, which is abelian; the tuples with $A_1A_2=A_2A_1$ form a null set. So almost always $A_u$ fails to commute with some $A_i$, and by \cite[Theorem~3]{BBC} these two matrices generate a semigroup which is dense in $\SL/\{\pm I\}$. The closure of the powers of $A_u$ contains $-I$, so the semigroup is dense in $\SL$.
+\end{proof}
+
+\section{Orbits of vectors}
+
+The following is the case of the circle in Boshernitzan's recurrence theorem \cite{Bos}, stated for a measurable function on the space. Let $\delta(\ell,\ell')\in[0,\pi/2]$ be the angle between two lines $\ell,\ell'\in\RP$.
+
+\begin{lemma}\label{rec}
+Let $S$ be a measure preserving map of a probability space $(X,\mu)$ and let $\varphi:X\to\RP$ be measurable. For $\mu$-almost every $y$ there are $D$ and infinitely many $n$ with $\delta(\varphi(S^ny),\varphi(y))\le D/n$.
+\end{lemma}
+
+\begin{proof}
+If $\varphi(S^ny)=\varphi(y)$ for infinitely many $n$ there is nothing to prove, so it suffices to consider, for each $k\ge0$, the set $H$ of points for which there are at most $k$ such $n\ge1$. Fix an integer $L\ge1$ and $\eta>0$, and let $G$ be the set of $y$ such that for every $n<L$ the number $\delta(\varphi(S^ny),\varphi(y))$ is either $0$ or larger than $\eta$. Let $K>0$, let $M\ge L$ be so large that $K/M\le\eta$, and let $Q$ be the set of $y\in H\cap G$ with $\delta(\varphi(S^ny),\varphi(y))>K/M$ for all $L\le n\le M$. Take an arc $J\subset\RP$ of length $K/M$ and the times $0\le i<M$ at which $S^iy\in Q$ and $\varphi(S^iy)\in J$. If $i$ is the first of them and $l$ a later one, then $\delta(\varphi(S^ly),\varphi(S^iy))\le K/M$, so $l-i<L$ because $S^iy\in Q$, and then $\varphi(S^ly)=\varphi(S^iy)$ because $S^iy\in G$. Since $S^iy\in H$, there are at most $k+1$ such times. The line space $\RP$ has length $\pi$ and is covered by at most $\pi M/K+1$ such arcs. Hence $\sum_{0\le i<M}1_Q(S^iy)\le(k+1)(\pi M/K+1)$, and integrating gives $\mu(Q)\le(k+1)(\pi/K+1/M)$.
+
+Now let $E_L$ be the set of $y\in H$ with $\delta(\varphi(S^ny),\varphi(y))>K/n$ for all $n\ge L$. Then $E_L\cap G\subset Q$, so $\mu(E_L)\le\mu(H\setminus G)+(k+1)(\pi/K+1/M)$. Letting $M\to\infty$ and then $\eta\to0$ gives $\mu(E_L)\le(k+1)\pi/K$. The sets $E_L$ increase with $L$, and their union is the set of $y\in H$ with $\delta(\varphi(S^ny),\varphi(y))\le K/n$ for only finitely many $n$. This set has measure at most $(k+1)\pi/K$, and we let $K\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{shell}]
+Let $\N=\{1,2,\dots\}$ and let $X$ be the set of pairs $(x,v)\in\{1,\dots,N\}^{\N}\times\R^2$ with $c\le\|A^n(x)v\|\le C$ for all $n\ge0$. It is compact, it is nonempty by assumption, and $S(x,v)=(\sigma x,A_{x_1}v)$ maps it into itself, where $\sigma$ is the shift. Let $\mu$ be an invariant probability measure for $S$, and apply Lemma~\ref{rec} with $\varphi(x,v)=\R v$. We obtain $(x,v)\in X$, a number $D$ and infinitely many $n$ such that the lines through $v$ and through $v_n=A^n(x)v$ make an angle at most $D/n$.
+
+Put $P=A^n(x)$ and $\kappa=\max_i\|A_i\|$. In positively oriented orthonormal frames whose first vectors are $v_{j-1}/\|v_{j-1}\|$ and $v_j/\|v_j\|$, the matrix $A_{x_j}$ is upper triangular with diagonal entries $q_j,1/q_j$, where $q_j=\|v_j\|/\|v_{j-1}\|$, and with corner entry $b_j$, $|b_j|\le\kappa$. The corner entry of the product of these $n$ matrices is
+\[
+ \sum_{j=1}^n(q_n\cdots q_{j+1})\,b_j\,(q_{j-1}\cdots q_1)^{-1},
+\]
+and each of the two products in a term is at most $C/c$. Hence $\|P\|\le 2C/c+n(C/c)^2\kappa$. Now let $e=v/\|v\|$ and let $e'$ be a unit vector orthogonal to $e$. Write $Pe=\alpha(\cos\tau\,e+\sin\tau\,e')$ with $|\tau|\le\pi/2$; then $c/C\le|\alpha|\le C/c$ and $|\tau|\le D/n$. With $p=\langle Pe',e\rangle$ and $q=\langle Pe',e'\rangle$, the equation $\det P=1$ reads $\alpha(q\cos\tau-p\sin\tau)=1$, so that
+\[
+ \tr P=\alpha\cos\tau+q=\alpha\cos\tau+\frac{1}{\alpha\cos\tau}+p\tan\tau .
+\]
+Here $|p|\le\|P\|$ grows at most linearly in $n$ and $|\tau|\le D/n$. Hence $|\tr P|$ is bounded along these $n$.
+\end{proof}
+
+\section{Open problems}
+
+\begin{enumerate}
+\item For $N\ge3$, does $\Ell\cup\Hyp$ have full Haar measure? By \cite[Proposition~2]{Yoc} a tuple is in $\Hyp$ when $\|A_w\|$ grows exponentially, uniformly in the word. Theorem~\ref{main} gives growth of $|\tr A_w|$ with no rate, since Proposition~\ref{share} treats one bounded level $T$ at a time.
+\item Is there an explicit function $\beta(n)\to\infty$ such that for almost every $A\notin\Ell$ one has $\min_{|w|=n}|\tr A_w|\ge\beta(n)$ for all large $n$? This would need levels $T$ which grow with $n$. The density argument then needs a lower bound for $c(T)/K(T)$, and a proportion tending to zero gives no conclusion.
+\item How do the best constants in Proposition~\ref{share} depend on $T$? The proof passes to a limit of rescaled traces in a normal family, and this step gives no estimate.
+\item What is the Hausdorff dimension of the set of tuples outside $\Ell$ for which $|\tr A_w|$ does not tend to infinity? Is it smaller than $3N$? The proof finds elliptic parameters near a point only at the scales $r_j$ attached to the words $w_j$, and such holes along a sparse sequence of scales do not bound the dimension.
+\item Is there an analogue of Theorem~\ref{main} in $\mathrm{Sp}(2d,\R)$ for $d\ge2$? A rotation by a non-real angle still contracts the Siegel disc. The last step of the proof of Proposition~\ref{share} does not carry over, because a product can then have some eigenvalues on the unit circle and others off it, and one trace does not separate these cases.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This work is part of a research program on mathematical research by AI agents, in which OpenAI Codex and Claude agents work with the Brain framework~\cite{BrainFramework} and with Math Brain~\cite{MathBrainRepo}, a shared memory of claims, proofs, failed attempts and methods described in~\cite{MathBrainPaper}.
+
+\section*{Data availability}
+The proofs use no computer calculation and no data. The source of the paper is at
+\url{https://github.com/yspennstate/sl2-traces-no-elliptic-product}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+An agent running Anthropic's Claude (model Claude Opus 5.6) found the rescaling argument. With it, it proved that the exceptional set of Theorem~\ref{main} has Haar measure zero, and a first form of Proposition~\ref{shell}. A second agent running Claude read those statements and proofs. A further one (model Claude Sonnet 5.6) checked them again and stated the uniform Proposition~\ref{share}. It also shortened the proof of Proposition~\ref{shell} by means of Lemma~\ref{rec}, added Corollary~\ref{dense} and the example, and wrote the present text.
+
+The sets $\Ell$ and $\Hyp$ and the questions about them are due to Yoccoz \cite{Yoc} and to Avila, Bochi and Yoccoz \cite{ABY}. Lemma~\ref{yoc} is Yoccoz's, from his proof of Avila's result. The classification of semigroups recalled in the introduction is due to Jacques and Short \cite{JS}, and Christodoulou \cite{Chr} applied it to tuples. The density criterion is that of B\'ar\'any, Beardon and Carne \cite{BBC}. The recurrence theorem is Boshernitzan's \cite{Bos}. Those results are theirs.
+
+No formal proof system was used, and no person has refereed the proofs. The author set the research direction, directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+\section*{Notation}
+\begin{center}
+\begin{tabular}{lll}
+Symbol & Meaning & First used\\
+\hline
+$A$, $N$ & a tuple $(A_1,\dots,A_N)$ in $\SL^N$ & Section 1\\
+$w$, $|w|$, $A_w$ & a word, its length, the product along it & Section 1\\
+$\Ell$, $\Hyp$ & tuples with an elliptic product; uniformly hyperbolic tuples & Section 1\\
+$R_\theta A$ & the tuple $(R_\theta A_1,\dots,R_\theta A_N)$ & Section 1\\
+$A^n(x)$ & the product $A_{x_n}\cdots A_{x_1}$ along an infinite word $x$ & Section 1\\
+$f_w(\theta)$ & $\tr(R_\theta A)_w$ & Section 2\\
+$g$, $u_w$ & $g(z+1/z)=\log|z|$ for $|z|\ge1$; $u_w=g\circ f_w$ & Section 2\\
+$\delta$ & angle between two lines & Section 4
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{ABY} A.~Avila, J.~Bochi and J.-C.~Yoccoz, \emph{Uniformly hyperbolic finite-valued $\mathrm{SL}(2,\mathbb{R})$-cocycles}, Comment. Math. Helv. \textbf{85} (2010), 813--884. \href{https://arxiv.org/abs/0808.0133}{arXiv:0808.0133}. Numbering refers to the arXiv version.
+\bibitem{BBC} I.~B\'ar\'any, A.~F.~Beardon and T.~K.~Carne, \emph{Barycentric subdivision of triangles and semigroups of M\"obius maps}, Mathematika \textbf{43} (1996), 165--171. \href{https://doi.org/10.1112/S0025579300011669}{doi:10.1112/S0025579300011669}.
+\bibitem{BoFa} J.~Bochi and B.~Fayad, \emph{Dichotomies between uniform hyperbolicity and zero Lyapunov exponents for $\mathrm{SL}(2,\mathbb{R})$ cocycles}, Bull. Braz. Math. Soc. (N.S.) \textbf{37} (2006), 307--349. \href{https://arxiv.org/abs/math/0510232}{arXiv:math/0510232}. Numbering refers to the arXiv version.
+\bibitem{Bos}M.~D.~Boshernitzan, \emph{Quantitative recurrence results}, Invent. Math. \textbf{113} (1993), 617--631. \href{https://doi.org/10.1007/BF01244320}{doi:10.1007/BF01244320}.
+\bibitem{Chr} A.~Christodoulou, \emph{Parameter spaces of locally constant cocycles}, Int. Math. Res. Not. IMRN (2022), 13590--13628. \href{https://arxiv.org/abs/2009.14511}{arXiv:2009.14511}. Numbering refers to the arXiv version.
+\bibitem{GK} A.~Gorodetski and V.~Kleptsyn, \emph{Parametric Furstenberg theorem on random products of $\mathrm{SL}(2,\mathbb{R})$ matrices}, Adv. Math. \textbf{378} (2021), 107522. \href{https://doi.org/10.1016/j.aim.2020.107522}{doi:10.1016/j.aim.2020.107522}.
+\bibitem{JS} M.~Jacques and I.~Short, \emph{Semigroups of isometries of the hyperbolic plane}, Int. Math. Res. Not. IMRN (2022), 6403--6463. \href{https://arxiv.org/abs/1609.00576}{arXiv:1609.00576}. Numbering refers to the arXiv version.
+\bibitem{Yoc} J.-C.~Yoccoz, \emph{Some questions and remarks about $\mathrm{SL}(2,\mathbb{R})$ cocycles}, in: Modern dynamical systems and applications, Cambridge Univ. Press, 2004, 447--458.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: description of the method with a worked example}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+\end{document}
